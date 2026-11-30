@@ -200,6 +200,8 @@ collections <- lapply(collections, function(i){
 ###############################################
 ### add collections with automated names ######
 
+### CEC #######################################
+
 cecvars <- c(
   "coniferous", "% de forêts conifériennes",
   "taiga", "% de forêts de taïga",
@@ -227,7 +229,62 @@ collections[["cec_land_cover_percentage"]]$name <- cecvars[seq(1, length(cecvars
 collections[["cec_land_cover_percentage"]]$fr <- cecvars[seq(2, length(cecvars), by = 2)]
 collections[["cec_land_cover_percentage"]]$stac <- rep("stac_bq", length(collections[["cec_land_cover_percentage"]]$var))
 
-### Ouranos
+
+### GLWD #######################################
+
+coll <- "glwd_v2_percentage"
+
+ids <- get_ids(coll, stac(get("stac_bq")))
+
+glwdvars <- c(
+  "01", "% de lac d'eau douce",
+  "02", "% de lac salé",
+  "03", "% de réservoir",
+  "04", "% de grande rivière",
+  "05", "% de grande rivière estuarienne",
+  "06", "% d'autre plan d'eau permanent",
+  "07", "% de petits cours d'eau",
+  "08", "% de milieu lacustre boisé",
+  "09", "% de milieu lacustre non boisé",
+  "10", "% de milieu riverain, régulièrement inondé, boisé",
+  "11", "% de milieu riverain, régulièrement inondé, non boisé",
+  "12", "% de milieu riverain, inondé saisonnièrement, boisé",
+  "13", "% de milieu riverain, inondé saisonnièrement, non boisé",
+  "14", "% de milieu riverain, saturé saisonnièrement, boisé",
+  "15", "% de milieu riverain, saturé saisonnièrement, non boisé",
+  "16", "% de milieu palustre, régulièrement inondé, boisé",
+  "17", "% de milieu palustre, régulièrement inondé, non boisé",
+  "18", "% de milieu palustre, saturé saisonnièrement, boisé",
+  "19", "% de milieu palustre, saturé saisonnièrement, non boisé",
+  "20", "% de milieu éphémère boisé",
+  "21", "% de milieu éphémère non boisé",
+  "22", "% de tourbière arctique/boréale boisée",
+  "23", "% de tourbière arctique/boréale non boisée",
+  "24", "% de tourbière tempérée boisée",
+  "25", "% de tourbière tempérée non boisée",
+  "26", "% de tourbière tropicale/subtropicale boisée",
+  "27", "% de tourbière tropicale/subtropicale non boisée",
+  "28", "% de mangrove",
+  "29", "% de marais salé",
+  "30", "% de grand delta fluvial",
+  "31", "% d'autre milieu humide côtier",
+  "32", "% de cuvette saline, milieu humide salé/saumâtre",
+  "33", "% de rizières",
+  "00", "% de milieu non humide"
+)
+
+ids <- ids[match(substr(ids, 7, 8), glwdvars[seq(1, length(glwdvars), by = 2)])]
+
+collections[["glwd_v2_percentage"]]$var <- ids
+collections[["glwd_v2_percentage"]]$name <- substr(ids, 10, nchar(ids))
+collections[["glwd_v2_percentage"]]$fr <- glwdvars[seq(2, length(glwdvars), by = 2)]
+collections[["glwd_v2_percentage"]]$stac <- rep("stac_bq", length(ids))
+
+collections[["glwd_v2_percentage"]] <- lapply(collections[["glwd_v2_percentage"]], function(i){
+  i[-grep("tropical|rice|reservoir|mangrove|saline_lake", collections[["glwd_v2_percentage"]]$name)]
+})
+
+### Ouranos ###################################
 coll <- "ouranos_past_climate_period"
 
 ids <- get_ids(coll, stac(get("stac_bq")))
