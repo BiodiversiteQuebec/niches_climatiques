@@ -21,6 +21,7 @@ forest_cats <- c("mixed", "coniferous", "tropical_evergreen", "tropical_deciduou
 bog_cats <- c("tourbiere_boisee", "tourbiere_indifferenciee", "tourbiere_minerotrophe", "tourbiere_ombrotrophe")
 openwater_cats <- c("distance_to_lakes", "distance_to_rivers")
 meubles_cats <- desc_small$variable[desc_small$collection %in% c("sigeom_zones_morphosedimentologiques_percentage") & !desc_small$variable %in% c("anthropogenique", "organique", "roche")]
+open_peatland <- c("temperate_peatland_non_forested", "arctic_boreal_peatland_non_forested")
 
 predictors <- rast("data/predictors_500_NA.tif")
 #predictors <- aggregate(predictors, 10, na.rm = TRUE)
@@ -61,6 +62,12 @@ predictors$open <- 1 - predictors$forest
 add <- desc_large[desc_large$variable == "deciduous", ]
 add$variable <- "open"; add$fr <- "% de milieux ouverts"; add$var <- NA; add$url <- NA
 desc_large <- rbind(desc_large, add)
+
+predictors$open_peatland <- sum(predictors[[intersect(open_peatland, names(predictors))]])
+add <- desc_large[desc_large$variable == "deciduous", ]
+add$variable <- "open_peatland"; add$fr <- "% de tourbière ouverte"; add$var <- NA; add$url <- NA
+desc_large <- rbind(desc_large, add)
+
 
 ### scenarios
 # ouranos
