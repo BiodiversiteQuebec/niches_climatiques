@@ -16,6 +16,13 @@ if(i %in% c(1, 4)){
   delete_layer <- TRUE
 }
 
+mask_sdm <- function(sdm){
+  if(echelle == "small"){
+    mask(sdm, land_mask_qc)
+  } else {
+    mask(sdm, land_mask_na)
+  }
+}
 
 path_raster <- system("echo $SCRATCH", intern = TRUE) # results/rasters
 
@@ -78,10 +85,13 @@ if(is.character(models[[i]])){
   }
 }
 
+### land mask predictions with appropriate scale
+predictions <- mask_sdm(predictions)
+predictions_proj <- mask_sdm(predictions_proj)
+
 ### produce predictions rasters for all scenarios
 names(predictions) <- names(models[i])
 writeRaster(predictions, file_sdm, overwrite = overwrite, gdal = gdal)
-
 
 ns <- names(predictions_proj)
 predictions_proj <- lapply(seq_along(predictions_proj), function(j){

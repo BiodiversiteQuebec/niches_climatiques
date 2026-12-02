@@ -1,9 +1,9 @@
 #!/bin/bash
-#SBATCH --array=2,5-9,11%7
+#SBATCH --array=1-14%14
 #SBATCH --account=rpp-gonzalez
 #SBATCH --time=30:00:00
 #SBATCH --cpus-per-task=2
-#SBATCH --mem=500G 
+#SBATCH --mem=700G 
 #SBATCH --job-name=niches
 ##SBATCH --mail-user=francois.rousseu@usherbrooke.ca
 ##SBATCH --mail-type=ALL

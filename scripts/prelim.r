@@ -101,6 +101,8 @@ lakes <- st_read("data/grhq.gpkg", query = "SELECT * FROM lakes WHERE ST_Area(Sh
 #plot(st_geometry(na), col = NA, border = "black", lwd = 0.1, add = TRUE)
 #dev.off()
 
+land_mask_qc <- rast("data/land_mask_qc.tif") 
+land_mask_na <- rast("data/land_mask_na.tif")
 
 aires <- st_read("data/vertébrés.gpkg") 
 emvs <- st_read("data/emvs_dq.gpkg")
