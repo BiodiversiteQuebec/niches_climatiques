@@ -234,8 +234,12 @@ spvars <- species_vars |>
   unlist() |>
   unique()
 
+# add vars missing in small scale raster
+ppp <- c(ppp, resample(p$large[[spvars[!spvars %in% names(ppp)]]], ppp))   
+
 #for(v in names(pp)[1:5]){
-for(v in spvars[1:30]){
+for(v in spvars){
+  print(v)
   rrr <- ppp[[v]] |>
     crop(qc_atlas, mask = TRUE) |>
     mask(sl, inverse = TRUE) |>
